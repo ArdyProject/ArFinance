@@ -2,6 +2,7 @@ package com.ArFinance.go.ui.fragments
 
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -75,8 +76,17 @@ class NotificationsFragment : Fragment() {
         binding.btnOpenNotifAccess.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Izin Akses Notifikasi")
-                .setMessage("Aktifkan izin Notification Access untuk ArFinance hanya jika Anda ingin merekam riwayat notifikasi finansial secara lokal sebagai pengingat pencatatan manual.")
+                .setMessage(
+                    "Aktifkan izin Notification Access untuk ArFinance hanya jika Anda ingin merekam riwayat notifikasi finansial secara lokal.\n\n" +
+                        "Jika Android menampilkan \"Setelan terbatas\": buka Info Aplikasi → ketuk menu ⋮ di pojok kanan atas → pilih \"Izinkan setelan terbatas\", lalu aktifkan kembali izin notifikasi."
+                )
                 .setNegativeButton("Batal", null)
+                .setNeutralButton("Info Aplikasi") { _, _ ->
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", requireContext().packageName, null)
+                    }
+                    startActivity(intent)
+                }
                 .setPositiveButton("Buka Pengaturan") { _, _ ->
                     startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                 }
@@ -131,8 +141,14 @@ class NotificationsFragment : Fragment() {
 
     private fun showAppSelectionDialog() {
         val pm = requireContext().packageManager
-        val installed = pm.getInstalledApplications(0)
-            .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 && it.packageName != requireContext().packageName }
+        val launcherIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+        }
+        val installed = pm.queryIntentActivities(launcherIntent, 0)
+            .mapNotNull { it.activityInfo?.applicationInfo }
+            .distinctBy { it.packageName }
+            .filter { it.packageName != requireContext().packageName }
+            .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
             .map { appInfo ->
                 val label = pm.getApplicationLabel(appInfo).toString()
                 label to appInfo.packageName
