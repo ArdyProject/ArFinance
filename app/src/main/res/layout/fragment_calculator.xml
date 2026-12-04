@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnBackCalc"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_input_box"
+            android:contentDescription="Kembali"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Kalkulator Rupiah"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Display Card -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.ArFinance.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvCalcExpression"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:maxLines="2"
+                android:text="0"
+                android:textColor="@color/text_secondary"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvCalcResultRupiah"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="end"
+                android:text="Rp 0"
+                android:textColor="@color/text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCalcError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="end"
+                android:textColor="@color/semantic_expense"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Keypad Grid -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Row 1: AC, Backspace, %, ÷ -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcAC" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="AC" android:textColor="@color/semantic_expense" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcBack" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="⌫" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcPercent" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="%" android:textColor="@color/accent_primary" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcDiv" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="÷" android:textColor="@color/accent_primary" android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 2: 7, 8, 9, × -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc7" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="7" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc8" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="8" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc9" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="9" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcMul" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="×" android:textColor="@color/accent_primary" android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 3: 4, 5, 6, - -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc4" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="4" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc5" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="5" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc6" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="6" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcSub" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="-" android:textColor="@color/accent_primary" android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc1" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="1" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc2" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="2" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc3" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="3" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcAdd" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="+" android:textColor="@color/accent_primary" android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Row 5: 000, 0, ., = -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc000" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="000" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalc0" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="0" android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcDot" style="@style/Widget.ArFinance.Button.Outlined" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="." android:textSize="18sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCalcEq" style="@style/Widget.ArFinance.Button.Primary" android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="4dp" android:layout_weight="1" android:text="=" android:textSize="20sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCalcUseResult"
+        style="@style/Widget.ArFinance.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:text="Gunakan Hasil ke Form Transaksi"
+        android:textSize="14sp" />
+
+</LinearLayout>

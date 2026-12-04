@@ -1,0 +1,3 @@
+-keep class com.ArFinance.go.data.database.entity.** { *; }
+-keep class com.ArFinance.go.models.** { *; }
+-dontwarn org.slf4j.**

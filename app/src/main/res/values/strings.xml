@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArFinance</string>
+    <string name="app_version_label">v1.11.go</string>
+    <string name="developer_name">ARDY LASRO GANDA SIHOMBING</string>
+    <string name="github_repo">ArdyProject/ArFinance</string>
+    <string name="notification_listener_label">ArFinance Pembaca Notifikasi Finansial</string>
+
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transactions">Transaksi</string>
+    <string name="nav_savings">Tabungan</string>
+    <string name="nav_calendar">Kalender</string>
+    <string name="nav_more">Lainnya</string>
+</resources>
